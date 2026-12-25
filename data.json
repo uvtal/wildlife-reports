@@ -1,1 +1,35 @@
-{"sessions": []}
+{
+ "sessions": [
+  {
+   "start": "2026-12-25 20:58",
+   "end": "2026-12-25 21:34",
+   "scanned": 306,
+   "animal_clips": 17,
+   "empty_clips": 289,
+   "deleted": 288,
+   "types": {
+    "person": {
+     "clips": 7,
+     "species": {}
+    },
+    "bird": {
+     "clips": 5,
+     "species": {
+      "magpie": 2,
+      "jay": 1
+     }
+    },
+    "animal": {
+     "clips": 5,
+     "species": {
+      "cat": 3,
+      "mouse": 1
+     }
+    }
+   },
+   "errors": [
+    "scan exited with code 1"
+   ]
+  }
+ ]
+}
