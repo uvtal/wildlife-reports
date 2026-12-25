@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garden wildlife report</title>
+<style>
+:root{color-scheme:dark}
+body{font:15px system-ui,sans-serif;margin:0;background:#16181b;color:#e8e8e8}
+main{max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:22px;margin:4px 0 2px}h2{font-size:16px;margin:26px 0 8px;color:#bbb}
+.muted{color:#999;font-size:13px}
+.cards{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.card{background:#202328;border-radius:8px;padding:10px 14px;min-width:120px}.card b{display:block;font-size:24px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #2c3035;vertical-align:top}
+th{color:#999;font-weight:500;font-size:13px}td.n{text-align:right}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0}.bar i{display:block;height:14px;background:#4f86c6;border-radius:3px}
+.tag{display:inline-block;background:#33507a;border-radius:10px;padding:0 8px;margin:1px 4px 1px 0;font-size:13px}
+.err{color:#f88}
+</style></head><body><main>
+<h1>Garden wildlife report</h1>
+<div class="muted" id="upd">Loading...</div>
+<div class="cards" id="cards"></div>
+<h2>Animals found by type (all sessions shown)</h2><div id="totals"></div>
+<h2>Sessions</h2>
+<table><thead><tr><th>Session</th><th class="n">New clips</th><th class="n">With animals</th><th class="n">Deleted</th><th>Found</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{
+  const S=d.sessions||[];
+  if(!S.length){document.getElementById("upd").textContent="No sessions yet.";return}
+  document.getElementById("upd").textContent="Last session: "+S[0].end;
+  const sum=k=>S.reduce((a,s)=>a+(s[k]||0),0);
+  document.getElementById("cards").innerHTML=[["Sessions",S.length],["Clips scanned",sum("scanned")],["With animals",sum("animal_clips")],["Empty deleted",sum("deleted")]]
+    .map(([l,v])=>`<div class="card"><b>${v}</b>${l}</div>`).join("");
+  const T={};S.forEach(s=>Object.entries(s.types||{}).forEach(([t,v])=>{const o=T[t]||(T[t]={clips:0,sp:{}});o.clips+=v.clips;Object.entries(v.species||{}).forEach(([k,n])=>o.sp[k]=(o.sp[k]||0)+n)}));
+  const mx=Math.max(1,...Object.values(T).map(o=>o.clips));
+  document.getElementById("totals").innerHTML=Object.entries(T).sort((a,b)=>b[1].clips-a[1].clips).map(([t,o])=>
+    `<div class="bar"><span style="width:90px">${esc(t)}</span><i style="width:${Math.round(o.clips/mx*300)}px"></i><b>${o.clips}</b>
+     <span class="muted">${Object.entries(o.sp).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>esc(k)+" "+n).join(", ")}</span></div>`).join("")||"<span class=muted>Nothing yet.</span>";
+  document.getElementById("rows").innerHTML=S.map(s=>`<tr><td>${esc(s.start)}</td><td class="n">${s.scanned}</td><td class="n">${s.animal_clips}</td><td class="n">${s.deleted}</td>
+    <td>${Object.entries(s.types||{}).map(([t,v])=>`<span class="tag">${esc(t)} ${v.clips}</span>`+Object.entries(v.species||{}).map(([k,n])=>`<span class="muted">${esc(k)} ${n}</span>`).join(" ")).join("<br>")||"<span class=muted>-</span>"}
+    ${(s.errors||[]).map(e=>`<div class="err">${esc(e)}</div>`).join("")}</td></tr>`).join("");
+}).catch(e=>document.getElementById("upd").textContent="Could not load data.json");
+</script></main></body></html>
