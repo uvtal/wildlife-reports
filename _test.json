@@ -1,0 +1,14 @@
+{
+ "sessions": [
+  {
+   "start": "TEST",
+   "end": "TEST",
+   "scanned": 0,
+   "animal_clips": 0,
+   "empty_clips": 0,
+   "deleted": 0,
+   "types": {},
+   "errors": []
+  }
+ ]
+}
