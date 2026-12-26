@@ -1,6 +1,29 @@
 {
  "sessions": [
   {
+   "start": "2026-12-26 12:57",
+   "end": "2026-12-26 13:18",
+   "scanned": 196,
+   "animal_clips": 4,
+   "empty_clips": 192,
+   "deleted": 24,
+   "types": {
+    "animal": {
+     "clips": 3,
+     "species": {
+      "cat": 2
+     }
+    },
+    "person": {
+     "clips": 1,
+     "species": {}
+    }
+   },
+   "errors": [
+    "prune failed"
+   ]
+  },
+  {
    "start": "2026-12-26 07:00",
    "end": "2026-12-26 07:00",
    "scanned": 0,
