@@ -1,6 +1,18 @@
 {
  "sessions": [
   {
+   "start": "2026-12-26 07:00",
+   "end": "2026-12-26 07:00",
+   "scanned": 0,
+   "animal_clips": 0,
+   "empty_clips": 0,
+   "deleted": 0,
+   "types": {},
+   "errors": [
+    "scan exited with code 1"
+   ]
+  },
+  {
    "start": "2026-12-25 20:58",
    "end": "2026-12-25 21:34",
    "scanned": 306,
