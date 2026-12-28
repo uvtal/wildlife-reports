@@ -1,6 +1,34 @@
 {
  "sessions": [
   {
+   "start": "2026-12-28 07:00",
+   "end": "2026-12-28 07:52",
+   "scanned": 476,
+   "animal_clips": 12,
+   "empty_clips": 464,
+   "deleted": 464,
+   "types": {
+    "person": {
+     "clips": 9,
+     "species": {}
+    },
+    "animal": {
+     "clips": 2,
+     "species": {
+      "dog": 1,
+      "cat": 1
+     }
+    },
+    "bird": {
+     "clips": 1,
+     "species": {
+      "dove": 1
+     }
+    }
+   },
+   "errors": []
+  },
+  {
    "start": "2026-12-27 07:00",
    "end": "2026-12-27 07:15",
    "scanned": 131,
