@@ -1,6 +1,24 @@
 {
  "sessions": [
   {
+   "start": "2026-12-31 21:39",
+   "end": "2026-12-31 22:00",
+   "scanned": 188,
+   "skipped": 212,
+   "animal_clips": 1,
+   "empty_clips": 187,
+   "deleted": 399,
+   "types": {
+    "bird": {
+     "clips": 1,
+     "species": {
+      "jay": 1
+     }
+    }
+   },
+   "errors": []
+  },
+  {
    "start": "2026-12-30 07:00",
    "end": "2026-12-30 07:56",
    "scanned": 457,
