@@ -1,6 +1,18 @@
 {
  "sessions": [
   {
+   "start": "2027-01-01 07:00",
+   "end": "2027-01-01 07:00",
+   "scanned": 1,
+   "skipped": 2,
+   "gallery_added": 0,
+   "animal_clips": 0,
+   "empty_clips": 1,
+   "deleted": 3,
+   "types": {},
+   "errors": []
+  },
+  {
    "start": "2026-12-31 21:39",
    "end": "2026-12-31 22:00",
    "scanned": 188,
