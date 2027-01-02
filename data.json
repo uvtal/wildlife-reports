@@ -1,6 +1,39 @@
 {
  "sessions": [
   {
+   "start": "2027-01-02 07:00",
+   "end": "2027-01-02 07:51",
+   "scanned": 446,
+   "skipped": 341,
+   "gallery_added": 11,
+   "animal_clips": 34,
+   "empty_clips": 412,
+   "deleted": 753,
+   "types": {
+    "person": {
+     "clips": 20,
+     "species": {}
+    },
+    "bird": {
+     "clips": 8,
+     "species": {
+      "jay": 4,
+      "magpie": 2
+     }
+    },
+    "animal": {
+     "clips": 6,
+     "species": {
+      "dog": 3,
+      "titmouse": 1,
+      "hoof": 1,
+      "mouse": 1
+     }
+    }
+   },
+   "errors": []
+  },
+  {
    "start": "2027-01-01 07:00",
    "end": "2027-01-01 07:00",
    "scanned": 1,
