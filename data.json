@@ -1,6 +1,35 @@
 {
  "sessions": [
   {
+   "start": "2027-01-02 16:58",
+   "end": "2027-01-02 17:53",
+   "scanned": 449,
+   "skipped": 279,
+   "gallery_added": 3,
+   "animal_clips": 38,
+   "empty_clips": 411,
+   "deleted": 690,
+   "types": {
+    "person": {
+     "clips": 35,
+     "species": {}
+    },
+    "animal": {
+     "clips": 2,
+     "species": {
+      "mouse": 1
+     }
+    },
+    "bird": {
+     "clips": 1,
+     "species": {
+      "dove": 1
+     }
+    }
+   },
+   "errors": []
+  },
+  {
    "start": "2027-01-02 07:00",
    "end": "2027-01-02 07:51",
    "scanned": 446,
